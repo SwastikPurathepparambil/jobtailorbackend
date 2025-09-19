@@ -51,9 +51,21 @@ def run_endpoint(payload: RunPayload):
         if payload.resume.base64:
             print("resume.base64 (first 80):", payload.resume.base64[:80], "...")
     
-    result = "Over the past five years, Agentic Artificial Intelligence (AI) " \
-    "has reached a significant level of maturity. AI systems are demonstrating human-like " \
-    "capabilities, understanding, reasoning, learning, and interacting in real-time. They " \
-    "have garnered widespread implementation in robotics, automation, and smart devices " \
-    "sectors, consequently leading to rapid growth and advancements in these fields."
-    return {"ok": True, "result": result}
+    # result = "Over the past five years, Agentic Artificial Intelligence (AI) " \
+    # "has reached a significant level of maturity. AI systems are demonstrating human-like " \
+    # "capabilities, understanding, reasoning, learning, and interacting in real-time. They " \
+    # "have garnered widespread implementation in robotics, automation, and smart devices " \
+    # "sectors, consequently leading to rapid growth and advancements in these fields."
+
+    
+
+
+    # return {"ok": True, "result": result}
+    result = run_crew(
+        topic=payload.jobLink or payload.topic,
+        work_experience=payload.workExperience,
+        resume_name=payload.resume.name if payload.resume else None,
+        resume_mime=payload.resume.type if payload.resume else None,
+        resume_base64=payload.resume.base64 if payload.resume else None,
+    )
+    return {"ok": True, "result": str(result)}
